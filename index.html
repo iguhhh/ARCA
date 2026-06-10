@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projeto ARCA — plataforma de resgate, adoção e cuidado de animais da Prefeitura da Serra/ES. Adote, ajude em resgates, acompanhe seu processo e aprenda nos guias.">
+  <title>Projeto ARCA · Resgate e Adoção de Animais — Prefeitura da Serra/ES</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+
+  <header class="site-header" id="topo" role="banner">
+    <div class="header-inner">
+      <a href="#/home" class="logo" data-route aria-label="Projeto ARCA — Prefeitura da Serra, página inicial">
+        <img class="logo-img" src="img/logo-arca.png" alt="Programa ARCA — Animais Resgatados, Cuidados e Acolhidos">
+        <span class="logo-text">
+          <strong>Projeto ARCA</strong>
+          <small>Prefeitura da Serra · ES</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle"
+              aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" role="navigation" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#/home" data-route data-nav="home">Animais</a></li>
+          <li><a href="#/adotar" data-route data-nav="adotar">Adotar</a></li>
+          <li><a href="#/resgatar" data-route data-nav="resgatar">Resgatar</a></li>
+          <li><a href="#/comunidade" data-route data-nav="comunidade">Comunidade</a></li>
+          <li><a href="#/guias" data-route data-nav="guias">Guias</a></li>
+          <li><a class="nav-cta" href="#/conta" data-route data-nav="conta">Minha conta</a></li>
+          <li class="nav-sair-item"><button type="button" class="nav-sair" id="btnSair">Sair</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <section class="auth-gate" id="authGate" aria-label="Acesso à plataforma">
+    <div class="auth-gate-inner">
+      <div class="auth-grid">
+       
+        <div class="auth-card">
+          <h2>Crie sua conta</h2>
+          <form id="gateCadastro" novalidate>
+            <div class="field">
+              <label for="g-cad-user">Nome de usuário <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="g-cad-user" name="user" required minlength="3" autocomplete="username" aria-required="true" aria-describedby="g-cad-user-erro">
+              <span class="field-error" id="g-cad-user-erro" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="g-cad-email">E-mail <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="email" id="g-cad-email" name="email" required autocomplete="email" aria-required="true" aria-describedby="g-cad-email-erro" placeholder="voce@exemplo.com">
+              <span class="field-error" id="g-cad-email-erro" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="g-cad-senha">Senha <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="password" id="g-cad-senha" name="senha" required minlength="6" autocomplete="new-password" aria-required="true" aria-describedby="g-cad-senha-erro g-cad-senha-ajuda">
+              <small class="field-help" id="g-cad-senha-ajuda">Mínimo de 6 caracteres.</small>
+              <span class="field-error" id="g-cad-senha-erro" role="alert"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Cadastrar</button>
+          </form>
+        </div>
+
+      
+        <div class="auth-card">
+          <h2>Faça login</h2>
+          <form id="gateLogin" novalidate>
+            <div class="field">
+              <label for="g-log-email">E-mail <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="email" id="g-log-email" name="email" required autocomplete="email" aria-required="true" aria-describedby="g-log-email-erro" placeholder="voce@exemplo.com">
+              <span class="field-error" id="g-log-email-erro" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="g-log-senha">Senha <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="password" id="g-log-senha" name="senha" required autocomplete="current-password" aria-required="true" aria-describedby="g-log-senha-erro">
+              <span class="field-error" id="g-log-senha-erro" role="alert"></span>
+            </div>
+            <p class="auth-aux"><a href="#" id="gateForgot">Esqueci minha senha</a></p>
+            <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="conteudo-principal" role="main">
+
+
+    <section class="view view-home" data-view="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Programa municipal oficial de bem-estar animal</p>
+          <h1 id="home-title">Cada adoção é o começo de uma nova história</h1>
+          <p class="hero-lead">Resgatamos, cuidamos e encontramos lares responsáveis para animais da Serra. Há um companheiro esperando por você agora mesmo.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/adotar" data-route>Encontrar meu companheiro</a>
+            <a class="btn btn-ghost" href="#/resgatar" data-route>Ver resgates urgentes</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+
+        <div class="home-destaque">
+          <article class="destaque-card">
+            <div class="destaque-acao">
+              <h2>Quero adotar</h2>
+              <p>Conheça os animais disponíveis e encontre seu novo melhor amigo.</p>
+              <a class="btn btn-primary" href="#/adotar" data-route>Ver animais</a>
+            </div>
+            <div class="destaque-img">
+              <img src="img/destaque.jpg" alt="Cão caramelo sorridente disponível para adoção" loading="lazy">
+            </div>
+          </article>
+        </div>
+
+
+        <ul class="stats-row" aria-label="Resultados do projeto">
+          <li><strong data-count="312">312</strong><span>animais disponíveis</span></li>
+          <li><strong data-count="1800" data-suffix="">1.8k</strong><span>adoções realizadas no mês</span></li>
+          <li><strong data-count="47">47</strong><span>abrigos parceiros</span></li>
+        </ul>
+
+        <div class="home-atalhos">
+          <a class="atalho" href="#/adotar" data-route><span aria-hidden="true">🔎</span> Buscar animais</a>
+          <a class="atalho" href="#/resgatar" data-route><span aria-hidden="true">🚑</span> Resgates urgentes</a>
+          <a class="atalho" href="#/comunidade" data-route><span aria-hidden="true">💬</span> Comunidade</a>
+          <a class="atalho" href="#/guias" data-route><span aria-hidden="true">📖</span> Guias de cuidado</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="view view-adotar" data-view="adotar" aria-labelledby="adotar-title" hidden>
+      <div class="container">
+        <h1 id="adotar-title" class="page-title">Encontre seu animal</h1>
+
+        <div class="busca-bar">
+          <label for="buscaAnimal" class="sr-only">Buscar animal</label>
+          <input type="search" id="buscaAnimal" placeholder="Buscar por nome, raça ou cidade…" aria-describedby="busca-ajuda">
+          <small id="busca-ajuda" class="sr-only">Digite parte do nome, raça ou cidade para filtrar os animais.</small>
+        </div>
+
+
+        <div class="chips" role="group" aria-label="Filtrar por espécie">
+          <button class="chip is-active" data-filter-group="especie" data-filter="todos" aria-pressed="true">Todos</button>
+          <button class="chip" data-filter-group="especie" data-filter="gato" aria-pressed="false">Gatos</button>
+          <button class="chip" data-filter-group="especie" data-filter="cao" aria-pressed="false">Cães</button>
+          <button class="chip" data-filter-group="especie" data-filter="outro" aria-pressed="false">Outros</button>
+        </div>
+        <div class="chips" role="group" aria-label="Filtrar por características">
+          <button class="chip chip-alt" data-filter-group="tag" data-filter="porte-pequeno" aria-pressed="false">Pequeno porte</button>
+          <button class="chip chip-alt" data-filter-group="tag" data-filter="filhote" aria-pressed="false">Filhote</button>
+          <button class="chip chip-alt" data-filter-group="tag" data-filter="castrado" aria-pressed="false">Castrado</button>
+          <button class="chip chip-alt" data-filter-group="tag" data-filter="vacinado" aria-pressed="false">Vacinado</button>
+        </div>
+
+        <p class="resultado-status" id="resultadoStatus" role="status" aria-live="polite">43 animais encontrados perto de você</p>
+
+        <div class="grid-animais" id="gridAnimais" aria-live="polite"><!-- cards via JS --></div>
+        <p class="grid-vazio" id="gridVazio" hidden>Nenhum animal encontrado com esses filtros. Tente limpar a busca.</p>
+      </div>
+    </section>
+
+    <section class="view view-animal" data-view="animal" aria-labelledby="animal-nome" hidden>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Você está em">
+          <a href="#/home" data-route>Início</a> ›
+          <a href="#/adotar" data-route>Adotar</a> ›
+          <span id="bc-animal" aria-current="page">Animal</span>
+        </nav>
+
+        <div class="animal-detalhe">
+          <div class="animal-galeria">
+            <img id="animalFotoPrincipal" class="foto-principal" src="" alt="" loading="lazy">
+            <div class="animal-thumbs">
+              <img id="animalFoto2" class="foto-thumb" src="" alt="" loading="lazy">
+              <img id="animalFoto3" class="foto-thumb" src="" alt="" loading="lazy">
+            </div>
+          </div>
+
+          <div class="animal-corpo">
+            <h1 id="animal-nome">Luna</h1>
+            <ul class="animal-tags" id="animalTags"><!-- tags via JS --></ul>
+
+            <div class="tabs" role="tablist" aria-label="Informações do animal">
+              <button class="tab is-active" role="tab" id="tab-saude" aria-selected="true" aria-controls="painel-saude" data-tab="saude">Saúde</button>
+              <button class="tab" role="tab" id="tab-comportamento" aria-selected="false" aria-controls="painel-comportamento" data-tab="comportamento" tabindex="-1">Comportamento</button>
+              <button class="tab" role="tab" id="tab-abrigo" aria-selected="false" aria-controls="painel-abrigo" data-tab="abrigo" tabindex="-1">Abrigo</button>
+            </div>
+
+            <div class="tab-painel" id="painel-saude" role="tabpanel" aria-labelledby="tab-saude">
+              <ul class="saude-list">
+                <li><span class="saude-icon" aria-hidden="true">💉</span>
+                  <div><strong>Vacina antirrábica</strong><small>Atualizada em Mar/2025</small></div>
+                  <span class="check ok" aria-label="Concluído">✓</span></li>
+                <li><span class="saude-icon" aria-hidden="true">✂️</span>
+                  <div><strong>Castração</strong><small>Realizada em Jan/2025</small></div>
+                  <span class="check ok" aria-label="Concluído">✓</span></li>
+                <li><span class="saude-icon" aria-hidden="true">🪱</span>
+                  <div><strong>Vermifugação</strong><small>Aguardando próxima dose</small></div>
+                  <span class="check pend" aria-label="Pendente">⏳</span></li>
+              </ul>
+            </div>
+            <div class="tab-painel" id="painel-comportamento" role="tabpanel" aria-labelledby="tab-comportamento" hidden>
+              <p>Tranquila e carinhosa. Convive bem com outros gatos e se adapta facilmente a apartamentos. Gosta de colo e de observar pela janela.</p>
+            </div>
+            <div class="tab-painel" id="painel-abrigo" role="tabpanel" aria-labelledby="tab-abrigo" hidden>
+              <p>Abrigado por <strong>Amigos da Serra</strong> · Serra/ES. Resgatada em fevereiro de 2025, já recuperada e pronta para adoção.</p>
+            </div>
+
+            
+            <div class="adocao-cta">
+              <div>
+                <h2 class="adocao-titulo" id="adocaoTitulo">Quero adotar a Luna</h2>
+                <p class="adocao-sub">Processo leva em média 5 dias.</p>
+              </div>
+              <a class="btn btn-primary" href="#/formulario" data-route>Iniciar adoção</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="view view-form" data-view="formulario" aria-labelledby="form-title" hidden>
+      <div class="container container-narrow">
+        <h1 id="form-title" class="page-title">Formulário de adoção</h1>
+
+
+        <ol class="stepper" id="stepper" aria-label="Etapas do formulário">
+          <li class="step is-active" data-step="1"><span class="step-num">1</span> Perfil</li>
+          <li class="step" data-step="2"><span class="step-num">2</span> Moradia</li>
+          <li class="step" data-step="3"><span class="step-num">3</span> Ritmo</li>
+          <li class="step" data-step="4"><span class="step-num">4</span> Revisão</li>
+        </ol>
+
+        <form id="formAdocao" novalidate>
+
+          <fieldset class="form-step is-active" data-step="1">
+            <legend>Sobre você</legend>
+            <div class="field">
+              <label for="ad-nome">Nome completo <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="ad-nome" name="nome" required minlength="3" autocomplete="name" aria-required="true" aria-describedby="ad-nome-erro">
+              <span class="field-error" id="ad-nome-erro" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="ad-email">E-mail <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="email" id="ad-email" name="email" required autocomplete="email" aria-required="true" aria-describedby="ad-email-erro" placeholder="voce@exemplo.com">
+              <span class="field-error" id="ad-email-erro" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="ad-telefone">Telefone / WhatsApp <span class="req-mark" aria-hidden="true">*</span></label>
+              <input type="tel" id="ad-telefone" name="telefone" required autocomplete="tel" aria-required="true" aria-describedby="ad-telefone-erro" placeholder="(27) 99999-9999">
+              <span class="field-error" id="ad-telefone-erro" role="alert"></span>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="2" hidden>
+            <legend>Sobre sua moradia</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="ad-residencia">Tipo de residência <span class="req-mark" aria-hidden="true">*</span></label>
+                <select id="ad-residencia" name="residencia" required aria-required="true" aria-describedby="ad-residencia-erro">
+                  <option value="">Selecione…</option>
+                  <option>Apartamento</option>
+                  <option>Casa</option>
+                  <option>Sítio / chácara</option>
+                </select>
+                <span class="field-error" id="ad-residencia-erro" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="ad-area">Área útil aprox. (m²)</label>
+                <input type="number" id="ad-area" name="area" min="1" placeholder="65" aria-describedby="ad-area-erro">
+                <span class="field-error" id="ad-area-erro" role="alert"></span>
+              </div>
+            </div>
+            <fieldset class="field radio-group">
+              <legend>Possui área externa? <span class="req-mark" aria-hidden="true">*</span></legend>
+              <label><input type="radio" name="externa" value="nao" required> Não</label>
+              <label><input type="radio" name="externa" value="varanda"> Sim, varanda</label>
+              <label><input type="radio" name="externa" value="quintal"> Sim, quintal</label>
+              <span class="field-error" id="ad-externa-erro" role="alert"></span>
+            </fieldset>
+            <div class="field-row">
+              <div class="field">
+                <label for="ad-outros">Outros animais no lar?</label>
+                <select id="ad-outros" name="outros">
+                  <option>Nenhum</option>
+                  <option>Cães</option>
+                  <option>Gatos</option>
+                  <option>Outros</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ad-criancas">Crianças no lar?</label>
+                <select id="ad-criancas" name="criancas">
+                  <option>Não</option>
+                  <option>Sim</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+    
+          <fieldset class="form-step" data-step="3" hidden>
+            <legend>Sua rotina</legend>
+            <div class="field">
+              <label for="ad-rotina">Descreva sua rotina <span class="req-mark" aria-hidden="true">*</span></label>
+              <textarea id="ad-rotina" name="rotina" rows="6" required minlength="20" aria-required="true" aria-describedby="ad-rotina-erro ad-rotina-ajuda" placeholder="Trabalho fora, fico em casa à noite e maior parte do dia…"></textarea>
+              <small class="field-help" id="ad-rotina-ajuda">Mínimo de 20 caracteres. Conte quanto tempo o animal ficaria sozinho.</small>
+              <span class="field-error" id="ad-rotina-erro" role="alert"></span>
+            </div>
+          </fieldset>
+
+
+          <fieldset class="form-step" data-step="4" hidden>
+            <legend>Revisão</legend>
+            <p class="section-intro">Confira seus dados antes de enviar. Você pode voltar e editar qualquer etapa.</p>
+            <dl class="revisao" id="revisaoDados"><!-- preenchido via JS --></dl>
+            <p class="form-success" id="adocaoSuccess" role="status" aria-live="polite" hidden>
+               Solicitação enviada! Acompanhe o andamento em <a href="#/conta" data-route>Minha conta</a>. 🐾
+            </p>
+          </fieldset>
+
+          <div class="form-nav">
+            <button type="button" class="btn btn-ghost" id="stepVoltar" hidden>← Voltar</button>
+            <button type="button" class="btn btn-primary" id="stepContinuar">Continuar →</button>
+            <button type="submit" class="btn btn-primary" id="stepEnviar" hidden>Enviar solicitação</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="view view-conta" data-view="conta" aria-labelledby="conta-title" hidden>
+      <div class="container container-narrow">
+        <div class="conta-top">
+          <div>
+            <p class="section-eyebrow">Área do cidadão</p>
+            <h1 id="conta-title">Minha conta</h1>
+            <p class="section-intro">Cadastre-se ou entre para adotar, reportar resgates e acompanhar seus processos. Aberto a toda a população da Serra.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Seções da conta">
+          <button class="tab is-active" role="tab" id="ct-entrar" aria-selected="true" aria-controls="cp-entrar" data-tab="entrar">Entrar</button>
+          <button class="tab" role="tab" id="ct-cadastrar" aria-selected="false" aria-controls="cp-cadastrar" data-tab="cadastrar" tabindex="-1">Criar conta</button>
+          <button class="tab" role="tab" id="ct-acompanhar" aria-selected="false" aria-controls="cp-acompanhar" data-tab="acompanhar" tabindex="-1">Acompanhar adoção</button>
+        </div>
+
+
+        <div class="tab-painel" id="cp-entrar" role="tabpanel" aria-labelledby="ct-entrar">
+          <div class="auth-card auth-card-solo">
+            <h2>Faça login</h2>
+            <form id="formLogin" novalidate>
+              <div class="field">
+                <label for="log-email">E-mail <span class="req-mark" aria-hidden="true">*</span></label>
+                <input type="email" id="log-email" name="email" required autocomplete="email" aria-required="true" aria-describedby="log-email-erro" placeholder="voce@exemplo.com">
+                <span class="field-error" id="log-email-erro" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="log-senha">Senha <span class="req-mark" aria-hidden="true">*</span></label>
+                <input type="password" id="log-senha" name="senha" required autocomplete="current-password" aria-required="true" aria-describedby="log-senha-erro">
+                <span class="field-error" id="log-senha-erro" role="alert"></span>
+              </div>
+              <p class="auth-aux"><a href="#/conta" data-route>Esqueci minha senha</a></p>
+              <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+              <p class="form-success" id="logSuccess" role="status" aria-live="polite" hidden>✅ Login efetuado! Redirecionando…</p>
+            </form>
+            <p class="auth-troca">Ainda não tem conta? <button type="button" class="link-btn" data-ir-aba="cadastrar">Criar conta</button></p>
+          </div>
+        </div>
+
+        <div class="tab-painel" id="cp-cadastrar" role="tabpanel" aria-labelledby="ct-cadastrar" hidden>
+          <div class="auth-card auth-card-solo">
+            <h2>Crie sua conta</h2>
+            <p class="section-intro">O cadastro é gratuito e aberto a todos os moradores da Serra.</p>
+            <form id="formCadastro" novalidate>
+              <div class="field">
+                <label for="cad-nome">Nome completo <span class="req-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="cad-nome" name="nome" required minlength="3" autocomplete="name" aria-required="true" aria-describedby="cad-nome-erro">
+                <span class="field-error" id="cad-nome-erro" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="cad-email">E-mail <span class="req-mark" aria-hidden="true">*</span></label>
+                <input type="email" id="cad-email" name="email" required autocomplete="email" aria-required="true" aria-describedby="cad-email-erro" placeholder="voce@exemplo.com">
+                <span class="field-error" id="cad-email-erro" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="cad-telefone">Telefone / WhatsApp <span class="req-mark" aria-hidden="true">*</span></label>
+                <input type="tel" id="cad-telefone" name="telefone" required autocomplete="tel" aria-required="true" aria-describedby="cad-telefone-erro" placeholder="(27) 99999-9999">
+                <span class="field-error" id="cad-telefone-erro" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="cad-senha">Senha <span class="req-mark" aria-hidden="true">*</span></label>
+                <input type="password" id="cad-senha" name="senha" required minlength="6" autocomplete="new-password" aria-required="true" aria-describedby="cad-senha-erro cad-senha-ajuda">
+                <small class="field-help" id="cad-senha-ajuda">Mínimo de 6 caracteres.</small>
+                <span class="field-error" id="cad-senha-erro" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="cad-senha2">Confirmar senha <span class="req-mark" aria-hidden="true">*</span></label>
+                <input type="password" id="cad-senha2" name="senha2" required minlength="6" autocomplete="new-password" aria-required="true" aria-describedby="cad-senha2-erro">
+                <span class="field-error" id="cad-senha2-erro" role="alert"></span>
+              </div>
+              <label class="check-line">
+                <input type="checkbox" id="cad-termos" name="termos" required>
+                <span>Li e aceito os termos de uso e a política de adoção responsável. <span class="req-mark" aria-hidden="true">*</span></span>
+              </label>
+              <span class="field-error" id="cad-termos-erro" role="alert"></span>
+              <button type="submit" class="btn btn-primary btn-block">Cadastrar</button>
+              <p class="form-success" id="cadSuccess" role="status" aria-live="polite" hidden>✅ Conta criada! Bem-vindo(a) à ARCA. 🐾</p>
+            </form>
+          </div>
+        </div>
+
+        <div class="tab-painel" id="cp-acompanhar" role="tabpanel" aria-labelledby="ct-acompanhar" hidden>
+          <article class="conta-animal">
+            <img src="img/luna.jpg" alt="Foto da gata Luna" loading="lazy">
+            <div>
+              <h2>Luna — Gata · 2 anos</h2>
+              <p>Solicitação enviada em 15/abr/2025 · <span class="badge badge-status">Em análise</span></p>
+            </div>
+          </article>
+
+          <h2 class="conta-sub">Status do processo</h2>
+          <ol class="timeline" aria-label="Etapas do processo de adoção">
+            <li class="timeline-item done">
+              <h3>Solicitação recebida</h3>
+              <p>Sua ficha foi enviada ao Amigos da Serra/ES.</p>
+              <small>15/abr · 14h32</small>
+            </li>
+            <li class="timeline-item current" aria-current="step">
+              <h3>Entrevista agendada</h3>
+              <p>Chamada por vídeo marcada. <a href="#/conta" data-route>Link enviado ao e-mail</a>.</p>
+              <small>17/abr · 14h</small>
+            </li>
+            <li class="timeline-item">
+              <h3>Visita ao lar</h3>
+              <p>Aguardando aprovação da entrevista.</p>
+            </li>
+            <li class="timeline-item">
+              <h3>Adoção finalizada</h3>
+              <p>Assinatura do termo e retirada.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="view view-resgatar" data-view="resgatar" aria-labelledby="resg-title" hidden>
+      <div class="container">
+        <h1 id="resg-title" class="page-title">Resgates</h1>
+
+        <div class="alerta-urgente" role="alert">
+          <p>⚠️ <strong>3 resgates urgentes</strong> na sua região agora. Animais em risco precisam de voluntários ou lar temporário em Vila Velha e Vitória.</p>
+          <a class="btn btn-small btn-primary" href="#resgatesLista">Ver urgentes</a>
+        </div>
+
+        <div class="resg-head">
+          <h2>Resgates próximos de você</h2>
+          <a href="#/resgatar" data-route class="link-forte">Lista completa →</a>
+        </div>
+
+        <div class="mapa" role="img" aria-label="Mapa da região da Serra/ES com marcadores de animais para resgate">
+          <span class="mapa-pin pin-urgente" aria-hidden="true">📍</span>
+          <span class="mapa-pin pin-medio" aria-hidden="true">📍</span>
+          <span class="mapa-txt">Mapa interativo · Serra/ES</span>
+        </div>
+        <ul class="legenda" aria-label="Legenda de urgência">
+          <li><span class="dot dot-urg"></span> Urgente</li>
+          <li><span class="dot dot-med"></span> Médio</li>
+          <li><span class="dot dot-est"></span> Estável</li>
+        </ul>
+
+        <div class="resg-lista" id="resgatesLista">
+          <article class="resg-card">
+            <div class="resg-foto"><img src="img/resgate-cao.jpg" alt="Cão fêmea resgatada, aguardando atendimento" loading="lazy"></div>
+            <div class="resg-info">
+              <div class="resg-titulo"><h3>Cão</h3><span class="badge badge-urgente">Urgente</span><small>há 2h</small></div>
+              <p>📍 Av. Carlos Lindenberg · 1,4 km</p>
+              <p>Ferimento na pata traseira. Precisa de lar temporário ou transporte ao veterinário.</p>
+              <div class="resg-acoes"><button class="btn btn-small btn-primary">Quero ajudar</button><button class="btn btn-small btn-ghost">Acompanhar</button></div>
+            </div>
+          </article>
+          <article class="resg-card">
+            <div class="resg-foto"><img src="img/resgate-gatos.jpg" alt="Filhotes de gato resgatados de uma ninhada" loading="lazy"></div>
+            <div class="resg-info">
+              <div class="resg-titulo"><h3>Gato</h3><span class="badge badge-urgente">Urgente</span><small>há 1h</small></div>
+              <p>📍 R. Aboré Ferreira · 2,1 km</p>
+              <p>5 filhotes sem mãe. Precisam de lar temporário com cuidado intensivo.</p>
+              <div class="resg-acoes"><button class="btn btn-small btn-primary">Quero ajudar</button><button class="btn btn-small btn-ghost">Acompanhar</button></div>
+            </div>
+          </article>
+          <article class="resg-card">
+            <div class="resg-foto"><img src="img/resgate-ave.jpg" alt="Ave com a asa machucada, aguardando transporte ao CRAM" loading="lazy"></div>
+            <div class="resg-info">
+              <div class="resg-titulo"><h3>Ave</h3><span class="badge badge-medio">Médio</span><small>há 3h</small></div>
+              <p>📍 Praia de Jacaraípe · 3,8 km</p>
+              <p>Pássaro com asa fraturada. Precisa de transporte ao CRAM.</p>
+              <div class="resg-acoes"><button class="btn btn-small btn-primary">Quero ajudar</button><button class="btn btn-small btn-ghost">Acompanhar</button></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="reporte">
+          <h2>Precisa de apoio? Reporte aqui.</h2>
+          <form id="formResgate" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="rg-especie">Espécie</label>
+                <select id="rg-especie" name="especie">
+                  <option>Cão</option><option>Gato</option><option>Ave</option><option>Outro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rg-local">Localização <span class="req-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="rg-local" name="local" required aria-required="true" placeholder="Endereço ou ponto de referência" aria-describedby="rg-local-erro">
+                <span class="field-error" id="rg-local-erro" role="alert"></span>
+              </div>
+            </div>
+            <fieldset class="field radio-group">
+              <legend>Tipo</legend>
+              <label><input type="radio" name="tipo" value="castracao" checked> Castração</label>
+              <label><input type="radio" name="tipo" value="resgate"> Resgate</label>
+              <label><input type="radio" name="tipo" value="vacinacao"> Vacinação</label>
+              <label><input type="radio" name="tipo" value="outro">Outro</label>
+            </fieldset>
+            <fieldset class="field radio-group">
+              <legend>Urgência</legend>
+              <label><input type="radio" name="urgencia" value="urgente" checked> Urgente</label>
+              <label><input type="radio" name="urgencia" value="medio"> Médio</label>
+              <label><input type="radio" name="urgencia" value="estavel"> Estável</label>
+            </fieldset>
+            <div class="field">
+              <label for="rg-desc">Descrição <span class="req-mark" aria-hidden="true">*</span></label>
+              <textarea id="rg-desc" name="descricao" rows="4" required minlength="15" aria-required="true" placeholder="Descreva a situação do animal…" aria-describedby="rg-desc-erro"></textarea>
+              <span class="field-error" id="rg-desc-erro" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="rg-foto">Foto (opcional)</label>
+              <input type="file" id="rg-foto" name="foto" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar reporte</button>
+            <p class="form-success" id="resgateSuccess" role="status" aria-live="polite" hidden>✅ Reporte enviado! Nossa equipe de resgate foi notificada. Obrigado por ajudar. 🐾</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="view view-comunidade" data-view="comunidade" aria-labelledby="com-title" hidden>
+      <div class="container">
+        <div class="com-head">
+          <h1 id="com-title" class="page-title">Comunidade</h1>
+          <button class="btn btn-primary" id="novoPostBtn" aria-expanded="false" aria-controls="novoPostForm">+ Novo post</button>
+        </div>
+
+        <div class="com-banner">📢 Campanha de vacinação gratuita — neste sábado em Serra</div>
+
+        <div class="tabs" role="tablist" aria-label="Seções da comunidade">
+          <button class="tab is-active" role="tab" id="ct-forum" aria-selected="true" aria-controls="cp-forum" data-tab="forum">Fórum</button>
+          <button class="tab" role="tab" id="ct-updates" aria-selected="false" aria-controls="cp-updates" data-tab="updates" tabindex="-1">Meus updates</button>
+          <button class="tab" role="tab" id="ct-eventos" aria-selected="false" aria-controls="cp-eventos" data-tab="eventos" tabindex="-1">Eventos</button>
+        </div>
+
+        <form id="novoPostForm" class="novo-post" hidden>
+          <label for="postTexto" class="sr-only">Escreva seu post</label>
+          <textarea id="postTexto" rows="3" placeholder="Compartilhe uma foto ou uma novidade…" minlength="3" required></textarea>
+          <button type="submit" class="btn btn-small btn-primary">Publicar</button>
+        </form>
+
+        <div class="tab-painel" id="cp-forum" role="tabpanel" aria-labelledby="ct-forum">
+          <div class="post-lista" id="postLista">
+            <article class="post">
+              <div class="post-autor"><span class="avatar" aria-hidden="true">F</span><strong>Flávio</strong><span class="badge badge-status">Novo tutor</span><small>há 2h</small></div>
+              <p>A Luna chegou em casa! Ainda meio tímida, mas já está comendo bem. Alguma dica para a adaptação? 🐱</p>
+              <div class="post-acoes"><button class="post-btn" aria-label="Curtir post">❤️ 12</button><button class="post-btn" aria-label="Comentar">💬 4 respostas</button></div>
+            </article>
+            <article class="post">
+              <div class="post-autor"><span class="avatar" aria-hidden="true">M</span><strong>Maria</strong><span class="badge badge-status">Voluntária</span><small>há 5h</small></div>
+              <p>Gente, precisamos de 3 lares temporários para a ninhada resgatada em Serra. Quem puder ajudar, me chama! 🙏</p>
+              <div class="post-acoes"><button class="post-btn" aria-label="Curtir post">❤️ 28</button><button class="post-btn" aria-label="Comentar">💬 9 respostas</button></div>
+            </article>
+            <article class="post">
+              <div class="post-autor"><span class="avatar" aria-hidden="true">J</span><strong>João</strong><small>há 1d</small></div>
+              <p>Finalizei a adoção do Bidu! Obrigado a toda equipe da ARCA pelo cuidado. Melhor decisão da vida. 🐶❤️</p>
+              <div class="post-acoes"><button class="post-btn" aria-label="Curtir post">❤️ 47</button><button class="post-btn" aria-label="Comentar">💬 6 respostas</button></div>
+            </article>
+          </div>
+        </div>
+        <div class="tab-painel" id="cp-updates" role="tabpanel" aria-labelledby="ct-updates" hidden>
+          <p class="section-intro">Você ainda não publicou nenhuma novidade. Que tal compartilhar a história do seu animal?</p>
+        </div>
+        <div class="tab-painel" id="cp-eventos" role="tabpanel" aria-labelledby="ct-eventos" hidden>
+          <ul class="evento-lista">
+            <li><strong>Feira de adoção</strong> — Sáb, 10h · Parque da Cidade, Serra</li>
+            <li><strong>Vacinação gratuita</strong> — Dom, 9h · UBS Laranjeiras</li>
+            <li><strong>Mutirão de castração</strong> — 22/abr · CRAM Serra</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="view view-guias" data-view="guias" aria-labelledby="guias-title" hidden>
+      <div class="container">
+        <h1 id="guias-title" class="page-title">Guias de cuidado e tratamento</h1>
+
+        <div class="chips" role="group" aria-label="Filtrar guias">
+          <button class="chip is-active" aria-pressed="true" data-guia-filter="todos">Todos</button>
+          <button class="chip" aria-pressed="false" data-guia-filter="gato">Gatos</button>
+          <button class="chip" aria-pressed="false" data-guia-filter="cao">Cães</button>
+          <button class="chip" aria-pressed="false" data-guia-filter="primeiros">Primeiros dias</button>
+        </div>
+
+        <div class="busca-bar">
+          <label for="buscaGuia" class="sr-only">Buscar guia</label>
+          <input type="search" id="buscaGuia" placeholder="Buscar guia…">
+        </div>
+
+        <div class="guias-layout">
+          <div class="guias-grid" id="guiasGrid">
+            <article class="guia-card" data-guia="primeiros"><span class="guia-icon" aria-hidden="true">🏠</span><h3>Preparando o lar</h3><a href="#/guias" data-route class="link-forte">Leia o guia →</a><p>Como criar um espaço seguro e acolhedor antes da chegada.</p></article>
+            <article class="guia-card" data-guia="todos"><span class="guia-icon" aria-hidden="true">🍽️</span><h3>Alimentação correta</h3><a href="#/guias" data-route class="link-forte">Leia o guia →</a><p>Quantidade e frequência ideais para cada fase da vida.</p></article>
+            <article class="guia-card" data-guia="todos"><span class="guia-icon" aria-hidden="true">📅</span><h3>Calendário vacinal</h3><a href="#/guias" data-route class="link-forte">Leia o guia →</a><p>Quais vacinas e quando reforçar ao longo do ano.</p></article>
+            <article class="guia-card" data-guia="primeiros"><span class="guia-icon" aria-hidden="true">🐾</span><h3>Adaptação</h3><a href="#/guias" data-route class="link-forte">Leia o guia →</a><p>Como agir nos primeiros dias para reduzir o estresse.</p></article>
+          </div>
+
+          <aside class="vets" aria-labelledby="vets-title">
+            <h2 id="vets-title">Veterinários parceiros próximos</h2>
+            <article class="vet-card"><div class="vet-img"><img src="img/vet.jpg" alt="Fachada da clínica veterinária parceira" loading="lazy"></div><div><h3>Clínica 1</h3><p>2,7 km · Serra</p><p class="vet-nota">★ 4,7</p></div></article>
+            <article class="vet-card"><div class="vet-img"><img src="img/vet.jpg" alt="Fachada da clínica veterinária parceira" loading="lazy"></div><div><h3>Clínica 2</h3><p>2,4 km · Serra</p><p class="vet-nota">★ 4,5</p></div></article>
+            <div class="mapa mapa-sm" role="img" aria-label="Mapa da Serra com veterinários parceiros destacados"><span class="mapa-txt">Mapa · veterinários parceiros</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="view view-admin" data-view="admin" aria-labelledby="admin-title" hidden>
+      <div class="container">
+        <h1 id="admin-title" class="page-title">Painel da Prefeitura</h1>
+        <div class="admin-tabs" role="tablist" aria-label="Painéis da prefeitura">
+          <button class="tab is-active" role="tab" aria-selected="true" data-admin="animais" id="at-animais" aria-controls="ap-animais">Lista de animais</button>
+          <button class="tab" role="tab" aria-selected="false" data-admin="tutores" id="at-tutores" aria-controls="ap-tutores" tabindex="-1">Lista de tutores</button>
+          <button class="tab" role="tab" aria-selected="false" data-admin="gerencia" id="at-gerencia" aria-controls="ap-gerencia" tabindex="-1">Gerenciamento</button>
+        </div>
+
+        <div class="tab-painel" id="ap-animais" role="tabpanel" aria-labelledby="at-animais">
+          <div class="tabela-wrap">
+            <table class="tabela">
+              <caption class="sr-only">Lista de animais cadastrados pela prefeitura. Clique numa linha para gerenciar.</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Espécie</th><th scope="col">Urgência</th><th scope="col">Localização</th><th scope="col">Resumo do caso</th></tr></thead>
+              <tbody id="tabelaAnimais"><!-- via JS --></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-painel" id="ap-tutores" role="tabpanel" aria-labelledby="at-tutores" hidden>
+          <div class="busca-bar"><label for="buscaTutor" class="sr-only">Buscar tutor</label><input type="search" id="buscaTutor" placeholder="Buscar tutor…"></div>
+          <div class="tabela-wrap">
+            <table class="tabela">
+              <caption class="sr-only">Lista de tutores cadastrados.</caption>
+              <thead><tr><th scope="col">Tutor</th><th scope="col">Nº denúncias</th><th scope="col">Nº adoções</th><th scope="col">Animais relacionados</th></tr></thead>
+              <tbody id="tabelaTutores"><!-- via JS --></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-painel" id="ap-gerencia" role="tabpanel" aria-labelledby="at-gerencia" hidden>
+          <div class="gerencia">
+            <div class="animal-galeria">
+              <img class="foto-principal" src="img/rex-1.jpg" alt="Foto principal do animal em gerenciamento" loading="lazy">
+              <div class="animal-thumbs">
+                <img class="foto-thumb" src="img/rex-2.jpg" alt="Foto adicional do animal" loading="lazy">
+                <img class="foto-thumb" src="img/rex-3.jpg" alt="Foto adicional do animal" loading="lazy">
+              </div>
+            </div>
+            <div class="gerencia-corpo">
+              <h2>Rex (#A-014)</h2>
+              <h3>Informações gerais</h3>
+              <p>Cão · ~3 anos · macho · não castrado. Encontrado em Av. Civit, Serra, com sinais de desnutrição.</p>
+              <h3>Caso</h3>
+              <p>Resgatado por denúncia de abandono. Em tratamento veterinário; estável. Aguardando abrigo ou lar temporário.</p>
+
+              <h3>Encaminhar para parceiro</h3>
+              <div class="gerencia-parceiros">
+                <div>
+                  <label for="buscaParceiro" class="sr-only">Buscar parceiro</label>
+                  <input type="search" id="buscaParceiro" placeholder="Buscar parceiro…">
+                  <ul class="parceiros-lista" id="parceirosLista" role="listbox" aria-label="Parceiros disponíveis">
+                    <li role="option" tabindex="0">Abrigo Amigos da Serra</li>
+                    <li role="option" tabindex="0">Veterinário Dr. Souza</li>
+                    <li role="option" tabindex="0">Tutor — Maria Voluntária</li>
+                    <li role="option" tabindex="0">CRAM Serra</li>
+                  </ul>
+                </div>
+                <form id="formGerencia" class="gerencia-comentario" novalidate>
+                  <label for="gerComentario">Comentário</label>
+                  <textarea id="gerComentario" rows="4" placeholder="Adicione uma observação ao encaminhamento…"></textarea>
+                  <button type="submit" class="btn btn-primary">Enviar encaminhamento</button>
+                  <p class="form-success" id="gerenciaSuccess" role="status" aria-live="polite" hidden>✅ Encaminhamento registrado.</p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="logo footer-logo">
+          <img class="logo-img" src="img/logo-arca.png" alt="Programa ARCA — Animais Resgatados, Cuidados e Acolhidos">
+          <span class="logo-text">
+            <strong>Projeto ARCA</strong>
+            <small>Prefeitura da Serra · ES</small>
+          </span>
+        </div>
+        <p>Adoção Responsável e Cuidado Animal</p>
+        <img class="footer-brasao" src="img/brasao-serra.png" alt="Brasão da Prefeitura Municipal da Serra — Espírito Santo">
+        <p class="footer-prefeitura">Prefeitura Municipal da Serra · Espírito Santo</p>
+      </div>
+      <nav class="footer-nav" aria-label="Links úteis do rodapé">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="#/home" data-route>Início</a></li>
+          <li><a href="#/adotar" data-route>Adotar</a></li>
+          <li><a href="#/resgatar" data-route>Resgatar</a></li>
+          <li><a href="#/guias" data-route>Guias</a></li>
+          <li><a href="#/admin" data-route>Painel da prefeitura</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contato">
+        <h3>Contato</h3>
+        <ul>
+          <li>📍 Serra, ES — Brasil</li>
+          <li>✉️ arca@serra.es.gov.br</li>
+          <li>☎️ (27) 3000-0000</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Projeto ARCA · Prefeitura da Serra/ES. Todos os direitos reservados.</p>
+      <p>Feito com 💛 para os animais da Serra.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo da página" hidden><span aria-hidden="true">↑</span></button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
